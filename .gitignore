@@ -1,1 +1,40 @@
-./LAYER1_GUIDE.md
+# --- Data ---------------------------------------------------------------
+# Raw source files are not redistributed; document where to get them in README.
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.zip
+
+# --- DuckDB artifacts ----------------------------------------------------
+# Rebuildable from sql/duckdb/ -- binary, and churns on every pipeline run.
+*.duckdb
+*.duckdb.wal
+*.db
+*.db.wal
+
+# --- Credentials ---------------------------------------------------------
+# The BigQuery sandbox uses `gcloud auth login`, so there should be no key
+# file at all. These patterns exist so an accidental one is never committed.
+*-key.json
+*credentials*.json
+service-account*.json
+.env
+.env.*
+!.env.example
+application_default_credentials.json
+
+# --- BI tool artifacts ---------------------------------------------------
+*.pbix
+*.twbx
+*.hyper
+*.tde
+
+# --- Local notes ---------------------------------------------------------
+LAYER1_GUIDE.md
+
+# --- OS / editor ---------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
