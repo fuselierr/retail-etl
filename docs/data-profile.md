@@ -219,6 +219,16 @@ parse `08/11/2017` as 8 August instead of 11 November and corrupt every date in
 the set. This is the highest-risk item in this profile: it fails silently and
 produces plausible-looking wrong answers.
 
+### F-9 — Sales carries 4 decimal places, not 2
+**3,931 rows (40.1%) have 3 or 4 decimal places** (e.g. `957.5775`), a
+by-product of discounts applied upstream. Found while building staging: casting
+to `DECIMAL(12,2)` rounds each row and drifts the total by **$0.19**, which
+fails the source reconciliation check.
+*Decision:* store as `DECIMAL(14,4)`, preserving full source precision, and
+round only at presentation time. Recorded because a 19-cent discrepancy on $2.26M
+is exactly the kind of error that looks like a rounding artifact, gets waved
+through, and then turns out to be a real logic bug somewhere else.
+
 ---
 
 ## 6. Consequences for the project plan
