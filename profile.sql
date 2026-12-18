@@ -1,0 +1,1 @@
+SELECT * FROM 'data/raw/train.csv' LIMIT 10;
